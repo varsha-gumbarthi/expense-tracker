@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Edit Expense</h2>
+
+<form method="post">
+    <input name="title" value="{{ e[1] }}" required>
+    <input name="amount" type="number" value="{{ e[2] }}" required>
+    <input name="category" value="{{ e[3] }}" required>
+    <input name="date" type="date" value="{{ e[4] }}" required>
+    <button>Update</button>
+</form>
+
+</body>
+</html>
