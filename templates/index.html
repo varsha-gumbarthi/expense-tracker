@@ -1,24 +1,90 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Expense Tracker</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Expense Tracker - Add Expense</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7e9; /* soft green background */
+            text-align: center;
+            margin: 0;
+            padding-top: 50px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #b7e4c7; /* soft green border */
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #4CAF50; /* green button */
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        a.btn {
+            display: inline-block;
+            background-color: #68b684; /* soft green button */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 5px;
+            transition: 0.3s;
+        }
+
+        a.btn:hover {
+            background-color: #40916c;
+        }
+
+        /* Logout button top-right */
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+    </style>
 </head>
 <body>
 
-<h2>Add Expense</h2>
+    <!-- Logout button -->
+    <a href="{{ url_for('logout') }}" class="btn logout-btn">Logout</a>
 
-<form action="/add" method="post">
-    <input type="text" name="title" placeholder="Expense Title" required>
-    <input type="number" name="amount" placeholder="Amount" required>
-    <input type="text" name="category" placeholder="Category" required>
-    <input type="date" name="date" required>
-    <br>
-    <button type="submit">Add Expense</button>
-</form>
+    <h2>Add Expense</h2>
 
-<br>
-<a href="/report">View Expense Report</a>
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="Expense Title" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <input type="date" name="date" required>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <a href="/report" class="btn">View Expense Report</a>
 
 </body>
 </html>
